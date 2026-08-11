@@ -1,0 +1,20 @@
+import re
+import datetime
+
+Email = input("Enter Email: ")
+Masked_Email = re.sub(r'\w+@\w+\.\w+', '[REDACTED]', Email)
+print(Masked_Email)
+
+def masking(input_text: str) -> str:
+    string = re.sub(r'\w+@\w+\.\w+', '[REDACTED]', input_text)
+    def format_date(match):
+        date_str = match.group(0)
+        dt = datetime.datetime.strptime(date_str, '%d/%m/%Y %H:%M')
+        time_str = dt.strftime('%I:%M %p').lstrip('0')
+        return f"{dt.day} {dt.strftime('%B %Y')}, {time_str}"
+    string = re.sub(r'\d{2}/\d{2}/\d{4} \d{2}:\d{2}', format_date, string)
+    return string
+
+if __name__ == "__main__":
+    sample = "User john@mail.com logged in at 23/08/2025 14:05. ERROR: session timeout."
+    print(masking(sample))
